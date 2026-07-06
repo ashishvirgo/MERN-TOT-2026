@@ -1,51 +1,68 @@
-function register(cb){
-    
-    setTimeout(()=>{
-     console.log("Register Here");
-     cb();
-     console.log("waiting in register");
+function register(){
+    return new Promise((resolve,reject)=>{
+      setTimeout(()=>{
+       console.log("Register Here");
+       resolve();
     },8000)
-    
+    }) 
 }
-function sendEmail(cb){
-    setTimeout(()=>{
+function sendEmail(){
+    return new Promise((resolve,reject)=>{
+        setTimeout(()=>{
       console.log("Send Email");
-      cb();
+      resolve();
     },2000)
+    }) 
     
 }
-function login(cb){
-    setTimeout(()=>{
+function login(){
+    return new Promise((resolve,reject)=>{
+        setTimeout(()=>{
        console.log("Login Here");
-       cb();
+       resolve();
     },1500)
+    })
   
 }
-function getData(cb){
-    setTimeout(()=>{
+function getData(){
+    return new Promise((resolve,reject)=>{
+       setTimeout(()=>{
 console.log("fetch data");
-cb();
+resolve();
     },4000)
+    })
     
 }
 function displayData(){
-    setTimeout(()=>{
+    return new Promise((resolve,reject)=>{
+      setTimeout(()=>{
     console.log("Display Data");
+    resolve();
     },3000)
+    })
     
 }
 
-
-register(()=>{
-       sendEmail(()=>{
-            login(()=>{
-                getData(()=>{
-                    displayData();
-                })
-            });
-       });
-});
-
+// register().then(sendEmail)
+//         .then(login)
+//         .then(getData)
+//         .then(displayData)
+//         .catch((err)=>{
+//             console.log("Error",err);
+//         })
+async function f1(){
+    try{
+         await register();
+         await sendEmail();
+         await login();
+         await getData();
+         await displayData();
+    }
+    catch(err){
+      console.log("Error",err)
+    }
+}
+f1();
 console.log("call other Application");
 
 
